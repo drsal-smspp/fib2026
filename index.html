@@ -53,12 +53,27 @@ nav.jump a{color:var(--washi);text-decoration:none;font-weight:700;font-size:14p
 nav.jump a:hover{background:rgba(247,241,227,.12)}
 
 /* Stats */
-.stats{display:grid;grid-template-columns:1.4fr repeat(5,1fr);gap:12px;margin:20px 0}
+.stats{display:grid;grid-template-columns:1.4fr repeat(6,1fr);gap:12px;margin:20px 0}
 .stat{background:var(--ai-2);border:1px solid rgba(201,162,74,.35);border-radius:10px;padding:14px 16px}
 .stat b{display:block;font-family:var(--display);font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
 .stat small{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:rgba(247,241,227,.72)}
 .stat.hero{background:var(--shu);border-color:var(--shu)}
 .stat.hero small{color:rgba(255,255,255,.88)}
+.stat.hero em{display:block;font-style:normal;font-size:12.5px;margin-top:4px;color:#fff;font-weight:700}
+.stat.sem b{color:#a9dcb9}.stat.kel b{color:#e0c4ee}.stat.gur b{color:#f0d58c}
+[hidden]{display:none!important}
+.tbreak{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:-8px 0 20px}
+.tb{background:rgba(29,47,90,.65);border:1px solid rgba(201,162,74,.25);border-radius:10px;padding:9px 14px}
+.tb b{font-family:var(--display);font-size:22px;font-variant-numeric:tabular-nums;margin-right:6px}
+.tb small{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:rgba(247,241,227,.72)}
+.tb span{display:block;font-size:12.5px;color:rgba(247,241,227,.85);font-variant-numeric:tabular-nums}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);margin-top:18px;border:1.5px solid var(--sumi);border-radius:10px;overflow:hidden}
+.seg button{border:0;border-right:1.5px solid var(--sumi);background:transparent;color:var(--sumi);padding:10px 6px;font-weight:800;cursor:pointer;min-height:48px;line-height:1.2}
+.seg button:last-child{border-right:0}
+.seg button small{display:block;font-weight:500;font-size:11.5px;opacity:.8;margin-top:2px}
+.seg button[aria-pressed="true"]{background:var(--sumi);color:var(--washi)}
+.seg button:disabled{opacity:.35;cursor:not-allowed}
+.seg button[aria-pressed="true"]:disabled{opacity:1}
 
 /* Notice */
 .notice{background:var(--washi-2);color:var(--sumi);border-left:5px solid var(--warn);border-radius:8px;padding:12px 16px;margin:0 0 16px;font-size:14.5px}
@@ -131,6 +146,8 @@ summary{cursor:pointer;font-weight:700;font-size:14.5px}
 .card{background:var(--washi);color:var(--sumi);border-radius:12px;display:grid;grid-template-columns:64px minmax(0,1fr);overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,.3)}
 .card .band{background:var(--shu);color:#fff;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 0}
 .card .band.t2{background:var(--ai-2)}.card .band.t3{background:#7a5a12}
+.card .band.sem{background:#3d6b4f}.card .band.kel{background:#6a4c7a}.card .band.gur{background:#2b2a33}
+.cls b{color:var(--shu)}
 .hanko{width:42px;height:42px;border-radius:50%;border:2px solid rgba(255,255,255,.9);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:20px}
 .band span{writing-mode:vertical-rl;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;opacity:.9}
 .card .body{padding:14px 16px 12px;min-width:0}
@@ -162,12 +179,15 @@ footer{margin-top:40px;font-size:13px;color:rgba(247,241,227,.7);border-top:1px 
   .poster button{max-height:360px}
   .stats{grid-template-columns:repeat(2,1fr)}
   .stat.hero{grid-column:span 2}
+  .tbreak{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (max-width:560px){
+  .seg{grid-template-columns:1fr 1fr}.seg button{border-bottom:1.5px solid var(--sumi)}.seg button:nth-child(2n){border-right:0}.seg button:nth-child(n+3){border-bottom:0}
   form{padding:18px 16px 20px}
   .f,.f.s2,.f.s4{grid-column:span 6}
   .cards{grid-template-columns:1fr}
   .tools input{width:100%}
+  .tbreak{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -180,7 +200,7 @@ footer{margin-top:40px;font-size:13px;color:rgba(247,241,227,.7);border-top:1px 
       <div>
         <div class="eyebrow">SM Sains Pasir Puteh · Global Academic &amp; Innovation Exchange</div>
         <h1>Edu X-Change 4.0 <span>Japan</span></h1>
-        <div class="sub">Dashboard pendaftaran peserta · Tingkatan 1, 2 dan 3</div>
+        <div class="sub">Dashboard pendaftaran peserta · SMSPP · SEMESTA · Keluarga · Guru</div>
       </div>
     </div>
     <nav class="jump" aria-label="Bahagian">
@@ -189,13 +209,15 @@ footer{margin-top:40px;font-size:13px;color:rgba(247,241,227,.7);border-top:1px 
   </header>
 
   <section class="stats" aria-label="Ringkasan pendaftaran" id="statsBox" hidden>
-    <div class="stat hero"><b id="sTotal">0</b><small>Murid berdaftar</small></div>
-    <div class="stat"><b id="s1">0</b><small>Tingkatan 1</small></div>
-    <div class="stat"><b id="s2">0</b><small>Tingkatan 2</small></div>
-    <div class="stat"><b id="s3">0</b><small>Tingkatan 3</small></div>
+    <div class="stat hero"><b id="sTotal">0</b><small>Murid berdaftar · SMSPP + SEMESTA</small><em id="sAll">Jumlah peserta termasuk keluarga &amp; guru: 0</em></div>
+    <div class="stat"><b id="sSmspp">0</b><small>Murid SMSPP</small></div>
+    <div class="stat sem"><b id="sSem">0</b><small>Murid SEMESTA</small></div>
+    <div class="stat kel"><b id="sKel">0</b><small>Ahli keluarga</small></div>
+    <div class="stat gur"><b id="sGuru">0</b><small>Guru</small></div>
     <div class="stat"><b id="sPas">0</b><small>Pasport sedia</small></div>
     <div class="stat"><b id="sDep">0</b><small>Deposit dibayar</small></div>
   </section>
+  <section class="tbreak" id="tbreak" hidden aria-label="Murid berdaftar mengikut tingkatan"></section>
 
   <div class="notice" id="notice" hidden></div>
 
@@ -228,10 +250,16 @@ footer{margin-top:40px;font-size:13px;color:rgba(247,241,227,.7);border-top:1px 
         <h2 id="formTitle">Borang pendaftaran</h2>
         <span class="kanji" aria-hidden="true">参加登録</span>
       </div>
+      <div class="seg" role="group" aria-label="Kategori pendaftaran">
+        <button type="button" data-mode="SMSPP" aria-pressed="true">SMSPP<small>Tingkatan 1–3</small></button>
+        <button type="button" data-mode="SEMESTA" aria-pressed="false">SEMESTA<small>Tingkatan 1–5</small></button>
+        <button type="button" data-mode="KELUARGA" aria-pressed="false">Keluarga<small>Ibu bapa, adik-beradik</small></button>
+        <button type="button" data-mode="GURU" aria-pressed="false">Guru<small>Guru pengiring</small></button>
+      </div>
 
       <fieldset>
-        <legend><i>1</i>Pilih murid</legend>
-        <div class="grid">
+        <legend><i>1</i><span id="leg1">Pilih murid SMSPP</span></legend>
+        <div class="grid" id="gSmspp">
           <div class="f s2"><label for="fTing">Tingkatan</label>
             <select id="fTing" required><option value="">Pilih tingkatan</option><option value="1">Tingkatan 1</option><option value="2">Tingkatan 2</option><option value="3">Tingkatan 3</option></select></div>
           <div class="f s2"><label for="fKelas">Kelas</label>
@@ -248,6 +276,35 @@ footer{margin-top:40px;font-size:13px;color:rgba(247,241,227,.7);border-top:1px 
             <input id="fIdMurid" readonly tabindex="-1" placeholder="Automatik"></div>
           <div class="f s6"><span class="hint" id="hIc">No. KP, tarikh lahir dan ID murid diisi automatik daripada senarai murid selepas nama dipilih.</span></div>
         </div>
+        <div class="grid" id="gSem" hidden>
+          <div class="f s6"><label for="mNama">Nama murid</label><input id="mNama" autocomplete="off" placeholder="Nama penuh seperti dalam kad pengenalan / MyKid"></div>
+          <div class="f s2"><label for="mTing">Tingkatan</label>
+            <select id="mTing"><option value="">Pilih tingkatan</option><option value="1">Tingkatan 1</option><option value="2">Tingkatan 2</option><option value="3">Tingkatan 3</option><option value="4">Tingkatan 4</option><option value="5">Tingkatan 5</option></select></div>
+          <div class="f s2"><label for="mKelas">Kelas</label><input id="mKelas" autocomplete="off" placeholder="Contoh: 4 Ibnu Sina"></div>
+          <div class="f s2"><label for="mIdMurid">ID murid (jika ada)</label><input id="mIdMurid" autocomplete="off"></div>
+          <div class="f s4"><label for="mIc">No. kad pengenalan</label><input id="mIc" inputmode="numeric" autocomplete="off" placeholder="000000-00-0000" maxlength="14"><span class="err" id="emIc"></span></div>
+          <div class="f s2"><label for="mLahir">Tarikh lahir</label><input id="mLahir" readonly tabindex="-1" placeholder="Automatik"></div>
+          <div class="f s6"><span class="hint">Murid SEMESTA tiada dalam senarai SMSPP, jadi taip maklumat sendiri. Tarikh lahir dikira daripada no. KP, dan no. KP disembunyikan pada kad.</span></div>
+        </div>
+        <div class="grid" id="gKel" hidden>
+          <div class="f s6"><label for="kNama">Nama ahli keluarga</label><input id="kNama" autocomplete="off" placeholder="Nama penuh seperti dalam kad pengenalan / MyKid"></div>
+          <div class="f s2"><label for="kHub">Hubungan</label>
+            <select id="kHub"><option value="">Pilih</option><option>Bapa</option><option>Ibu</option><option>Penjaga</option><option>Adik-beradik</option><option>Datuk / Nenek</option><option>Lain-lain</option></select></div>
+          <div class="f s4"><label for="kMurid">Keluarga kepada murid</label>
+            <select id="kMurid"><option value="">Pilih murid berdaftar (pilihan)</option></select></div>
+          <div class="f s2"><label for="kIc">No. kad pengenalan</label><input id="kIc" inputmode="numeric" autocomplete="off" placeholder="000000-00-0000" maxlength="14"><span class="err" id="ekIc"></span></div>
+          <div class="f s2"><label for="kLahir">Tarikh lahir</label><input id="kLahir" readonly tabindex="-1" placeholder="Automatik"></div>
+          <div class="f s2"><label for="kTel">No. telefon</label><input id="kTel" inputmode="tel" autocomplete="off" placeholder="01X-XXXXXXX"></div>
+          <div class="f s6"><span class="hint">Pilih murid supaya kad keluarga dipautkan kepada anak atau adik-beradik yang turut serta.</span></div>
+        </div>
+        <div class="grid" id="gGuru" hidden>
+          <div class="f s6"><label for="gNama">Nama guru</label><input id="gNama" autocomplete="off" placeholder="Nama penuh seperti dalam kad pengenalan"></div>
+          <div class="f s3"><label for="gIc">No. kad pengenalan</label><input id="gIc" inputmode="numeric" autocomplete="off" placeholder="000000-00-0000" maxlength="14"><span class="err" id="egIc"></span></div>
+          <div class="f s3"><label for="gLahir">Tarikh lahir</label><input id="gLahir" readonly tabindex="-1" placeholder="Automatik"></div>
+          <div class="f s6"><label for="gSekolah">Sekolah</label><input id="gSekolah" autocomplete="off" list="dlSekolah" placeholder="Contoh: SM Sains Pasir Puteh">
+            <datalist id="dlSekolah"><option value="SM Sains Pasir Puteh"><option value="SEMESTA"></datalist></div>
+          <div class="f s6"><span class="hint">No. KP disembunyikan pada kad guru.</span></div>
+        </div>
       </fieldset>
 
       <fieldset>
@@ -260,7 +317,7 @@ footer{margin-top:40px;font-size:13px;color:rgba(247,241,227,.7);border-top:1px 
         </div>
         <div class="ticks">
           <span class="tlabel">Lain-lain</span>
-          <label class="tick"><input type="checkbox" id="fIzin"><span>Kebenaran ibu bapa diterima</span></label>
+          <label class="tick nokel"><input type="checkbox" id="fIzin"><span>Kebenaran ibu bapa diterima</span></label>
           <label class="tick"><input type="checkbox" id="fDeposit"><span>Deposit dibayar</span></label>
           <label class="tick"><input type="checkbox" id="fPenuh"><span>Bayaran penuh</span></label>
         </div>
@@ -274,15 +331,15 @@ footer{margin-top:40px;font-size:13px;color:rgba(247,241,227,.7);border-top:1px 
           <div class="f s2"><label for="fPoskod">Poskod</label><input id="fPoskod" inputmode="numeric" maxlength="5"></div>
           <div class="f s2"><label for="fBandar">Bandar / daerah</label><input id="fBandar"></div>
           <div class="f s2"><label for="fNegeri">Negeri</label><select id="fNegeri"></select></div>
-          <div class="f s6"><label for="fW1Nama">Nama waris utama</label><input id="fW1Nama" autocomplete="off"></div>
-          <div class="f s2"><label for="fW1Hub">Hubungan</label>
+          <div class="f s6 nokel"><label for="fW1Nama">Nama waris utama</label><input id="fW1Nama" autocomplete="off"></div>
+          <div class="f s2 nokel"><label for="fW1Hub">Hubungan</label>
             <select id="fW1Hub"><option value="">Pilih</option><option>Bapa</option><option>Ibu</option><option>Penjaga</option></select></div>
-          <div class="f s4"><label for="fW1Tel">No. telefon waris utama</label><input id="fW1Tel" inputmode="tel" autocomplete="off" placeholder="01X-XXXXXXX"></div>
-          <div class="f s6"><label for="fW2Nama">Nama waris kedua</label><input id="fW2Nama" autocomplete="off"></div>
-          <div class="f s2"><label for="fW2Hub">Hubungan</label>
+          <div class="f s4 nokel"><label for="fW1Tel">No. telefon waris utama</label><input id="fW1Tel" inputmode="tel" autocomplete="off" placeholder="01X-XXXXXXX"></div>
+          <div class="f s6 nokel"><label for="fW2Nama">Nama waris kedua</label><input id="fW2Nama" autocomplete="off"></div>
+          <div class="f s2 nokel"><label for="fW2Hub">Hubungan</label>
             <select id="fW2Hub"><option value="">Pilih</option><option>Bapa</option><option>Ibu</option><option>Penjaga</option></select></div>
-          <div class="f s4"><label for="fW2Tel">No. telefon waris kedua</label><input id="fW2Tel" inputmode="tel" autocomplete="off" placeholder="01X-XXXXXXX"></div>
-          <div class="f s2"><label for="fTelMurid">No. telefon murid</label><input id="fTelMurid" inputmode="tel" autocomplete="off"></div>
+          <div class="f s4 nokel"><label for="fW2Tel">No. telefon waris kedua</label><input id="fW2Tel" inputmode="tel" autocomplete="off" placeholder="01X-XXXXXXX"></div>
+          <div class="f s2 nokel"><label for="fTelMurid">No. telefon murid</label><input id="fTelMurid" inputmode="tel" autocomplete="off"></div>
           <div class="f s2"><label for="fBaju">Saiz baju</label>
             <select id="fBaju"><option value="">Pilih saiz</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option><option>3XL</option></select></div>
           <div class="f s2"><label for="fPasLuput">Tarikh luput pasport</label><input id="fPasLuput" type="date"></div>
@@ -318,7 +375,8 @@ footer{margin-top:40px;font-size:13px;color:rgba(247,241,227,.7);border-top:1px 
       <h2>Kad peserta<small aria-hidden="true">参加者</small></h2>
       <div class="tools">
         <input id="q" type="search" placeholder="Cari nama atau no. KP" aria-label="Cari nama atau no. KP">
-        <select id="qTing" aria-label="Tapis tingkatan"><option value="">Semua tingkatan</option><option value="1">Tingkatan 1</option><option value="2">Tingkatan 2</option><option value="3">Tingkatan 3</option></select>
+        <select id="qSumber" aria-label="Tapis kategori"><option value="">Semua kategori</option><option value="SMSPP">SMSPP</option><option value="SEMESTA">SEMESTA</option><option value="KELUARGA">Keluarga</option><option value="GURU">Guru</option></select>
+        <select id="qTing" aria-label="Tapis tingkatan"><option value="">Semua tingkatan</option><option value="1">Tingkatan 1</option><option value="2">Tingkatan 2</option><option value="3">Tingkatan 3</option><option value="4">Tingkatan 4</option><option value="5">Tingkatan 5</option></select>
         <select id="qKelas" aria-label="Tapis kelas"><option value="">Semua kelas</option></select>
         <button class="btn ghost sm" type="button" id="btnCopy">Salin senarai</button>
         <button class="btn ghost sm" type="button" id="btnSync">Muat semula</button>
@@ -346,6 +404,13 @@ const NEGERI = ["Kelantan","Terengganu","Pahang","Johor","Kedah","Melaka","Neger
 const KELAS = ["Aisyah","Balqis","Fatimah","Hajar","Khadijah"];
 const PAS = {ada:"Pasport sedia", proses:"Pasport dalam proses", tiada:"Belum ada pasport"};
 const $ = id => document.getElementById(id);
+const KAT = r => (r && r.kategori) || "SMSPP";
+const KORDER = {SMSPP:0, SEMESTA:1, KELUARGA:2, GURU:3};
+const SUBMIT = {SMSPP:"Daftar murid SMSPP", SEMESTA:"Daftar murid SEMESTA", KELUARGA:"Daftar ahli keluarga", GURU:"Daftar guru"};
+const LEG = {SMSPP:"Pilih murid SMSPP", SEMESTA:"Maklumat murid SEMESTA", KELUARGA:"Maklumat ahli keluarga", GURU:"Maklumat guru"};
+let mode = "SMSPP";
+const newId = p => p+"-"+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,6).toUpperCase();
+const cmpReg = (a,b) => KORDER[KAT(a)]-KORDER[KAT(b)] || String(a.tingkatan||"").localeCompare(String(b.tingkatan||"")) || String(a.kelas||"").localeCompare(String(b.kelas||"")) || String(a.nama||"").localeCompare(String(b.nama||""));
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 let db = null, regs = new Map(), editingId = null, canWrite = true, loaded = false;
@@ -380,7 +445,31 @@ function say(msg,cls){ const m=$("formMsg"); m.textContent=msg; m.className=cls|
 
 /* ---------- dropdowns ---------- */
 NEGERI.forEach(n => $("fNegeri").add(new Option(n,n)));
-KELAS.forEach(k => $("qKelas").add(new Option(k,k)));
+
+function setMode(m){
+  if(editingId && m!==mode) return;
+  mode=m;
+  document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.mode===m)));
+  $("gSmspp").hidden=m!=="SMSPP"; $("gSem").hidden=m!=="SEMESTA"; $("gKel").hidden=m!=="KELUARGA"; $("gGuru").hidden=m!=="GURU";
+  document.querySelectorAll(".nokel").forEach(x=>x.hidden=m==="KELUARGA"||m==="GURU");
+  $("leg1").textContent=LEG[m];
+  if(!editingId) $("btnSubmit").textContent=SUBMIT[m];
+  if(m==="KELUARGA") fillMurid();
+}
+document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{ if(!editingId){ setMode(b.dataset.mode); say(""); } }));
+function fillMurid(){
+  const s=$("kMurid"), keep=s.value; s.length=1;
+  [...regs.entries()].map(([id,r])=>({id,...r})).filter(r=>KAT(r)==="SMSPP"||KAT(r)==="SEMESTA").sort(cmpReg).forEach(r=>{
+    const where = KAT(r)==="SMSPP" ? "SMSPP "+r.tingkatan+" "+r.kelas : "SEMESTA T"+r.tingkatan+(r.kelas?" "+r.kelas:"");
+    s.add(new Option(r.nama+" ("+where+")", r.id));
+  });
+  s.value=keep;
+}
+["mIc","kIc","gIc"].forEach(id=>$(id).addEventListener("input",e=>{
+  e.target.value=fmtIc(e.target.value); const p=id[0];
+  $(p+"Lahir").value=birthFromIc(e.target.value)||"";
+  $("e"+p+"Ic").textContent="";
+}));
 
 function fillKelas(){
   const t=$("fTing").value, s=$("fKelas");
@@ -411,30 +500,63 @@ $("fIc").addEventListener("input", e=>{
 function resetForm(){
   editingId=null; $("borang").reset(); $("fNegeri").value="Kelantan";
   $("fTing").disabled=false; fillKelas(); $("extra").open=false; idMurid=""; $("fIdMurid").value="";
-  $("formTitle").textContent="Borang pendaftaran"; $("btnSubmit").textContent="Daftar murid"; $("btnReset").textContent="Kosongkan borang";
+  $("formTitle").textContent="Borang pendaftaran"; $("btnSubmit").textContent=SUBMIT[mode]; $("btnReset").textContent="Kosongkan borang";
+  document.querySelectorAll(".seg button").forEach(b=>b.disabled=false); $("emIc").textContent=""; $("ekIc").textContent=""; $("egIc").textContent="";
   $("eIc").textContent=""; setIc("",false); $("hIc").textContent=HINT0;
 }
 $("btnReset").addEventListener("click", ()=>{ resetForm(); say(""); });
 
 function collect(){
+  const common = {
+    telMurid:$("fTelMurid").value.trim(), saizBaju:$("fBaju").value,
+    alamat:$("fAlamat").value.trim(), poskod:$("fPoskod").value.trim(), bandar:$("fBandar").value.trim(), negeri:$("fNegeri").value,
+    waris1:{nama:$("fW1Nama").value.trim(), hubungan:$("fW1Hub").value, tel:$("fW1Tel").value.trim()},
+    waris2:{nama:$("fW2Nama").value.trim(), hubungan:$("fW2Hub").value, tel:$("fW2Tel").value.trim()},
+    pasport:(document.querySelector('input[name="pas"]:checked')||{}).value||"tiada", deposit:$("fDeposit").checked, bayaranPenuh:$("fPenuh").checked, pasportLuput:$("fPasLuput").value, kesihatan:$("fKesihatan").value.trim(), catatan:$("fCatatan").value.trim(),
+    izinWaris:$("fIzin").checked
+  };
+  if(mode==="SEMESTA"){
+    const ic=fmtIc($("mIc").value);
+    return { id: editingId || newId("SEM"), data:{ ...common, kategori:"SEMESTA",
+      nama:$("mNama").value.trim().replace(/\s+/g," ").toUpperCase(), tingkatan:$("mTing").value, kelas:$("mKelas").value.trim(),
+      idMurid:$("mIdMurid").value.trim(), ic, tarikhLahir:birthFromIc(ic)||"" } };
+  }
+  if(mode==="KELUARGA"){
+    const ic=fmtIc($("kIc").value), pid=$("kMurid").value, pr=pid?regs.get(pid):null;
+    return { id: editingId || newId("KEL"), data:{ ...common, kategori:"KELUARGA", telMurid:"", waris1:{nama:"",hubungan:"",tel:""}, waris2:{nama:"",hubungan:"",tel:""}, izinWaris:false,
+      nama:$("kNama").value.trim().replace(/\s+/g," ").toUpperCase(), hubungan:$("kHub").value, tingkatan:"", kelas:"", idMurid:"",
+      ic, tarikhLahir:birthFromIc(ic)||"", tel:$("kTel").value.trim(), pautanId:pid, pautanNama:pr?pr.nama:"" } };
+  }
+  if(mode==="GURU"){
+    const ic=fmtIc($("gIc").value);
+    return { id: editingId || newId("GURU"), data:{ ...common, kategori:"GURU", telMurid:"", waris1:{nama:"",hubungan:"",tel:""}, waris2:{nama:"",hubungan:"",tel:""}, izinWaris:false,
+      nama:$("gNama").value.trim().replace(/\s+/g," ").toUpperCase(), sekolah:$("gSekolah").value.trim(), tingkatan:"", kelas:"", idMurid:"",
+      ic, tarikhLahir:birthFromIc(ic)||"" } };
+  }
   const t=$("fTing").value, k=$("fKelas").value, id=$("fNama").value;
   const idx=id? +id.slice(-2)-1 : -1;
-  return {
-    id, data:{
-      nama: idx>=0 ? ROSTER[t][k][idx] : "", tingkatan:t, kelas:k,
-      ic:icReal, idMurid, tarikhLahir:$("fLahir").value, telMurid:$("fTelMurid").value.trim(), saizBaju:$("fBaju").value,
-      alamat:$("fAlamat").value.trim(), poskod:$("fPoskod").value.trim(), bandar:$("fBandar").value.trim(), negeri:$("fNegeri").value,
-      waris1:{nama:$("fW1Nama").value.trim(), hubungan:$("fW1Hub").value, tel:$("fW1Tel").value.trim()},
-      waris2:{nama:$("fW2Nama").value.trim(), hubungan:$("fW2Hub").value, tel:$("fW2Tel").value.trim()},
-      pasport:(document.querySelector('input[name="pas"]:checked')||{}).value||"tiada", deposit:$("fDeposit").checked, bayaranPenuh:$("fPenuh").checked, pasportLuput:$("fPasLuput").value, kesihatan:$("fKesihatan").value.trim(), catatan:$("fCatatan").value.trim(),
-      izinWaris:$("fIzin").checked
-    }
-  };
+  return { id, data:{ ...common, kategori:"SMSPP",
+    nama: idx>=0 ? ROSTER[t][k][idx] : "", tingkatan:t, kelas:k,
+    ic:icReal, idMurid, tarikhLahir:$("fLahir").value } };
 }
 function validate(c){
-  const d=c.data;
-  if(!c.id) return ["Pilih tingkatan, kelas dan nama murid.","fTing"];
-  if(!birthFromIc(d.ic)){ icHidden=false; paintIc(); $("eIc").textContent="No. KP mesti 12 digit dengan tarikh lahir yang sah."; return ["Semak no. kad pengenalan.","fIc"]; }
+  const d=c.data, BADIC="No. KP mesti 12 digit dengan tarikh lahir yang sah.";
+  if(mode==="SEMESTA"){
+    if(!d.nama) return ["Taip nama murid SEMESTA.","mNama"];
+    if(!d.tingkatan) return ["Pilih tingkatan murid.","mTing"];
+    if(!birthFromIc(d.ic)){ $("emIc").textContent=BADIC; return ["Semak no. kad pengenalan.","mIc"]; }
+  } else if(mode==="KELUARGA"){
+    if(!d.nama) return ["Taip nama ahli keluarga.","kNama"];
+    if(!d.hubungan) return ["Pilih hubungan ahli keluarga.","kHub"];
+    if(!birthFromIc(d.ic)){ $("ekIc").textContent=BADIC; return ["Semak no. kad pengenalan.","kIc"]; }
+  } else if(mode==="GURU"){
+    if(!d.nama) return ["Taip nama guru.","gNama"];
+    if(!birthFromIc(d.ic)){ $("egIc").textContent=BADIC; return ["Semak no. kad pengenalan.","gIc"]; }
+    if(!d.sekolah) return ["Taip nama sekolah guru.","gSekolah"];
+  } else {
+    if(!c.id) return ["Pilih tingkatan, kelas dan nama murid.","fTing"];
+    if(!birthFromIc(d.ic)){ icHidden=false; paintIc(); $("eIc").textContent=BADIC; return ["Semak no. kad pengenalan.","fIc"]; }
+  }
   if(d.poskod && !/^\d{5}$/.test(d.poskod)){ $("extra").open=true; return ["Poskod mesti 5 digit.","fPoskod"]; }
   for(const [id,r] of regs) if(id!==c.id && r.ic===d.ic) return ["No. KP ini sudah digunakan untuk "+r.nama+".","fIc"];
   return null;
@@ -451,7 +573,7 @@ $("borang").addEventListener("submit", async e=>{
   try{
     await db.collection("pendaftaran").doc(c.id).set(c.data);
     const wasEdit=!!editingId; resetForm();
-    say(wasEdit ? "Maklumat "+c.data.nama+" dikemas kini." : c.data.nama+" berjaya didaftarkan. Kad ada di bawah.","ok");
+    say(wasEdit ? "Maklumat "+c.data.nama+" dikemas kini." : c.data.nama+" ("+(mode==="KELUARGA"?"keluarga":mode==="GURU"?"guru":mode)+") berjaya didaftarkan. Kad ada di bawah.","ok");
   }catch(err){
     say("Gagal menyimpan ke Google Sheet. Semak sambungan internet dan cuba lagi.","bad");
   }finally{ btn.disabled=false; }
@@ -459,14 +581,27 @@ $("borang").addEventListener("submit", async e=>{
 
 function loadForEdit(id){
   const r=regs.get(id); if(!r) return;
-  editingId=id; $("fTing").value=r.tingkatan; fillKelas(); $("fKelas").value=r.kelas; fillNama(id);
-  $("fTing").disabled=true; $("fKelas").disabled=true;
-  setIc(r.ic||"",true); $("hIc").textContent="Tekan Tunjuk untuk semak atau betulkan."; $("fTelMurid").value=r.telMurid||""; $("fBaju").value=r.saizBaju||"";
+  editingId=null; resetForm(); setMode(KAT(r)); editingId=id;
+  if(mode==="SMSPP"){
+    $("fTing").value=r.tingkatan; fillKelas(); $("fKelas").value=r.kelas; fillNama(id);
+    $("fTing").disabled=true; $("fKelas").disabled=true;
+    setIc(r.ic||"",true); $("hIc").textContent="Tekan Tunjuk untuk semak atau betulkan.";
+  } else if(mode==="SEMESTA"){
+    $("mNama").value=r.nama||""; $("mTing").value=r.tingkatan||""; $("mKelas").value=r.kelas||""; $("mIdMurid").value=r.idMurid||"";
+    $("mIc").value=r.ic||""; $("mLahir").value=birthFromIc(r.ic||"")||"";
+  } else if(mode==="GURU"){
+    $("gNama").value=r.nama||""; $("gIc").value=r.ic||""; $("gLahir").value=birthFromIc(r.ic||"")||""; $("gSekolah").value=r.sekolah||"";
+  } else {
+    $("kNama").value=r.nama||""; $("kHub").value=r.hubungan||""; fillMurid(); $("kMurid").value=r.pautanId||"";
+    $("kIc").value=r.ic||""; $("kLahir").value=birthFromIc(r.ic||"")||""; $("kTel").value=r.tel||"";
+  }
+  document.querySelectorAll(".seg button").forEach(b=>b.disabled=b.dataset.mode!==mode);
+  $("fTelMurid").value=r.telMurid||""; $("fBaju").value=r.saizBaju||"";
   $("fAlamat").value=r.alamat||""; $("fPoskod").value=r.poskod||""; $("fBandar").value=r.bandar||""; $("fNegeri").value=r.negeri||"Kelantan";
   $("fW1Nama").value=r.waris1?.nama||""; $("fW1Hub").value=r.waris1?.hubungan||""; $("fW1Tel").value=r.waris1?.tel||"";
   $("fW2Nama").value=r.waris2?.nama||""; $("fW2Hub").value=r.waris2?.hubungan||""; $("fW2Tel").value=r.waris2?.tel||"";
   ({ada:$("fPasAda"),proses:$("fPasProses")}[r.pasport]||$("fPasTiada")).checked=true; $("fDeposit").checked=!!r.deposit; $("fPenuh").checked=!!r.bayaranPenuh; $("fPasLuput").value=r.pasportLuput||"";
-  idMurid=r.idMurid||(icMap&&icMap[id]?icMap[id][1]:"")||""; $("fIdMurid").value=idMurid;
+  if(mode==="SMSPP"){ idMurid=r.idMurid||(icMap&&icMap[id]?icMap[id][1]:"")||""; $("fIdMurid").value=idMurid; }
   $("extra").open=!!(r.alamat||r.waris1?.nama||r.waris2?.nama||r.telMurid||r.saizBaju||r.kesihatan||r.catatan||r.pasportLuput);
   $("fKesihatan").value=r.kesihatan||""; $("fCatatan").value=r.catatan||""; $("fIzin").checked=!!r.izinWaris;
   $("formTitle").textContent="Kemas kini pendaftaran"; $("btnSubmit").textContent="Simpan perubahan"; $("btnReset").textContent="Batal";
@@ -476,25 +611,40 @@ function loadForEdit(id){
 /* ---------- cards ---------- */
 function render(){
   const all=[...regs.entries()].map(([id,r])=>({id,...r}));
-  const c={1:0,2:0,3:0}; let pas=0, dep=0;
-  all.forEach(r=>{ c[r.tingkatan]=(c[r.tingkatan]||0)+1; if(r.pasport==="ada") pas++; if(r.deposit||r.bayaranPenuh) dep++; });
-  $("sTotal").textContent=all.length; $("s1").textContent=c[1]; $("s2").textContent=c[2]; $("s3").textContent=c[3]; $("sPas").textContent=pas; $("sDep").textContent=dep;
+  const n={SMSPP:0,SEMESTA:0,KELUARGA:0,GURU:0}, tb={}; let pas=0, dep=0;
+  for(let t=1;t<=5;t++) tb[t]={SMSPP:0,SEMESTA:0};
+  all.forEach(r=>{ const k=KAT(r); n[k]++; if((k==="SMSPP"||k==="SEMESTA") && tb[r.tingkatan]) tb[r.tingkatan][k]++; if(r.pasport==="ada") pas++; if(r.deposit||r.bayaranPenuh) dep++; });
+  $("sTotal").textContent=n.SMSPP+n.SEMESTA; $("sSmspp").textContent=n.SMSPP; $("sSem").textContent=n.SEMESTA; $("sKel").textContent=n.KELUARGA; $("sGuru").textContent=n.GURU;
+  $("sAll").textContent="Jumlah peserta termasuk keluarga & guru: "+all.length; $("sPas").textContent=pas; $("sDep").textContent=dep;
+  $("tbreak").innerHTML=[1,2,3,4,5].map(t=>`<div class="tb"><b>${tb[t].SMSPP+tb[t].SEMESTA}</b><small>Tingkatan ${t}</small><span>${t<=3?"SMSPP "+tb[t].SMSPP+" · ":""}SEMESTA ${tb[t].SEMESTA}</span></div>`).join("");
 
-  const q=$("q").value.trim().toLowerCase(), qt=$("qTing").value, qk=$("qKelas").value, qd=q.replace(/\D/g,"");
-  const list=all.filter(r=>(!qt||r.tingkatan===qt)&&(!qk||r.kelas===qk)&&(!q||r.nama.toLowerCase().includes(q)||(qd&&String(r.ic).replace(/\D/g,"").includes(qd))))
-    .sort((a,b)=>a.tingkatan.localeCompare(b.tingkatan)||a.kelas.localeCompare(b.kelas)||a.nama.localeCompare(b.nama));
+  const qkSel=$("qKelas"), qkKeep=qkSel.value, kelasAll=[...new Set(all.filter(r=>r.kelas).map(r=>r.kelas))].sort((a,b)=>a.localeCompare(b));
+  qkSel.length=1; kelasAll.forEach(k=>qkSel.add(new Option(k,k))); qkSel.value=kelasAll.includes(qkKeep)?qkKeep:"";
+  const q=$("q").value.trim().toLowerCase(), qs=$("qSumber").value, qt=$("qTing").value, qk=qkSel.value, qd=q.replace(/\D/g,"");
+  const list=all.filter(r=>(!qs||KAT(r)===qs)&&(!qt||r.tingkatan===qt)&&(!qk||r.kelas===qk)&&(!q||String(r.nama||"").toLowerCase().includes(q)||String(r.pautanNama||"").toLowerCase().includes(q)||String(r.sekolah||"").toLowerCase().includes(q)||(qd&&String(r.ic).replace(/\D/g,"").includes(qd))))
+    .sort(cmpReg);
   $("cards").innerHTML=list.map(r=>{
-    const [pc,pt]=pasPill(r), w2=r.waris2&&r.waris2.nama;
+    const [pc,pt]=pasPill(r), w2=r.waris2&&r.waris2.nama, k=KAT(r);
+    const pn = r.pautanId && regs.get(r.pautanId) ? regs.get(r.pautanId).nama : r.pautanNama;
+    const band = k==="SMSPP" ? `<div class="band t${esc(r.tingkatan)}"><div class="hanko">${esc(r.tingkatan)}</div><span>SMSPP</span></div>`
+      : k==="SEMESTA" ? `<div class="band sem"><div class="hanko">${esc(r.tingkatan)}</div><span>SEMESTA</span></div>`
+      : k==="GURU" ? `<div class="band gur"><div class="hanko">師</div><span>Guru</span></div>`
+      : `<div class="band kel"><div class="hanko">家</div><span>Keluarga</span></div>`;
+    const cls = k==="SMSPP" ? `<b>SMSPP</b> · ${esc(r.tingkatan)} ${esc(r.kelas)}`
+      : k==="SEMESTA" ? `<b>SEMESTA</b> · Tingkatan ${esc(r.tingkatan)}${r.kelas?" · "+esc(r.kelas):""}`
+      : k==="GURU" ? `<b>GURU</b>${r.sekolah?" · "+esc(r.sekolah):""}`
+      : `<b>KELUARGA</b> · ${esc(r.hubungan||"Ahli keluarga")}${pn?" kepada "+esc(pn):""}`;
     return `<article class="card">
-      <div class="band t${esc(r.tingkatan)}"><div class="hanko">${esc(r.tingkatan)}</div><span>Tingkatan</span></div>
+      ${band}
       <div class="body">
         <h3>${esc(r.nama)}</h3>
-        <div class="cls">${esc(r.tingkatan)} ${esc(r.kelas)}</div>
+        <div class="cls">${cls}</div>
         <dl>
           <dt>No. KP</dt><dd>${esc(shown.has(r.id)?r.ic:maskIc(r.ic))} <button class="link" type="button" data-ic="${esc(r.id)}">${shown.has(r.id)?"Sembunyi":"Tunjuk"}</button></dd>
           <dt>Tarikh lahir</dt><dd>${esc(r.tarikhLahir)}</dd>
           ${r.idMurid?`<dt>ID murid</dt><dd>${esc(r.idMurid)}</dd>`:""}
           ${r.telMurid?`<dt>Tel. murid</dt><dd>${esc(r.telMurid)}</dd>`:""}
+          ${r.tel?`<dt>Telefon</dt><dd>${esc(r.tel)}</dd>`:""}
           ${r.alamat?`<dt>Alamat</dt><dd>${esc([r.alamat,[r.poskod,r.bandar].filter(Boolean).join(" "),r.negeri].filter(Boolean).join(", "))}</dd>`:""}
           ${r.waris1?.nama?`<dt>${esc(r.waris1.hubungan||"Waris")}</dt><dd>${esc(r.waris1.nama)}${r.waris1.tel?" · "+esc(r.waris1.tel):""}</dd>`:""}
           ${w2?`<dt>${esc(r.waris2.hubungan||"Waris 2")}</dt><dd>${esc(r.waris2.nama)}${r.waris2.tel?" · "+esc(r.waris2.tel):""}</dd>`:""}
@@ -504,7 +654,7 @@ function render(){
         <div class="pills"><span class="pill ${pc}">${esc(pt)}</span>${r.saizBaju?`<span class="pill n">Baju ${esc(r.saizBaju)}</span>`:""}</div>
         <div class="cticks">
           <label><input type="checkbox" data-tick="pasport" data-id="${esc(r.id)}" ${r.pasport==="ada"?"checked":""}>Pasport ada</label>
-          <label><input type="checkbox" data-tick="izinWaris" data-id="${esc(r.id)}" ${r.izinWaris?"checked":""}>Kebenaran ibu bapa</label>
+          ${k==="KELUARGA"||k==="GURU"?"":`<label><input type="checkbox" data-tick="izinWaris" data-id="${esc(r.id)}" ${r.izinWaris?"checked":""}>Kebenaran ibu bapa</label>`}
           <label><input type="checkbox" data-tick="deposit" data-id="${esc(r.id)}" ${r.deposit?"checked":""}>Deposit dibayar</label>
           <label><input type="checkbox" data-tick="bayaranPenuh" data-id="${esc(r.id)}" ${r.bayaranPenuh?"checked":""}>Bayaran penuh</label>
         </div>
@@ -516,9 +666,9 @@ function render(){
   }).join("");
   const e=$("empty");
   if(list.length){ e.hidden=true; }
-  else{ e.hidden=false; e.textContent = !loaded ? "Memuatkan pendaftaran…" : all.length ? "Tiada kad sepadan dengan carian ini." : "Belum ada murid berdaftar. Isi borang di atas dan kad murid akan muncul di sini."; }
+  else{ e.hidden=false; e.textContent = !loaded ? "Memuatkan pendaftaran…" : all.length ? "Tiada kad sepadan dengan carian ini." : "Belum ada pendaftaran. Isi borang di atas dan kad peserta akan muncul di sini."; }
 }
-["q","qTing","qKelas"].forEach(id=>$(id).addEventListener("input",render));
+["q","qSumber","qTing","qKelas"].forEach(id=>$(id).addEventListener("input",render));
 $("cards").addEventListener("click", async e=>{
   const ed=e.target.closest("[data-edit]"), del=e.target.closest("[data-del]");
   const icb=e.target.closest("[data-ic]");
@@ -539,8 +689,8 @@ $("cards").addEventListener("change", async e=>{
   catch(err){ c.checked=!c.checked; c.disabled=false; note("Tidak dapat menyimpan tick itu. Cuba sekali lagi."); }
 });
 $("btnCopy").addEventListener("click", async ()=>{
-  const b=$("btnCopy"), rows=[["Tingkatan","Kelas","Nama","ID murid","No. KP","Tarikh lahir","Tel. murid","Alamat","Poskod","Bandar","Negeri","Waris 1","Hubungan","Tel. waris 1","Waris 2","Hubungan","Tel. waris 2","Pasport","Luput pasport","Kebenaran ibu bapa","Deposit","Bayaran penuh","Saiz baju","Kesihatan","Catatan"]];
-  [...regs.values()].sort((a,b)=>a.tingkatan.localeCompare(b.tingkatan)||a.kelas.localeCompare(b.kelas)||a.nama.localeCompare(b.nama)).forEach(r=>rows.push([r.tingkatan,r.kelas,r.nama,r.idMurid,r.ic,r.tarikhLahir,r.telMurid,r.alamat,r.poskod,r.bandar,r.negeri,r.waris1?.nama,r.waris1?.hubungan,r.waris1?.tel,r.waris2?.nama,r.waris2?.hubungan,r.waris2?.tel,PAS[r.pasport]||"",fmtDate(r.pasportLuput),r.izinWaris?"Ya":"Tidak",r.deposit?"Ya":"Tidak",r.bayaranPenuh?"Ya":"Tidak",r.saizBaju,r.kesihatan,r.catatan]));
+  const b=$("btnCopy"), rows=[["Kategori","Tingkatan","Kelas","Nama","Sekolah (guru)","Hubungan (keluarga)","Keluarga kepada","Telefon","ID murid","No. KP","Tarikh lahir","Tel. murid","Alamat","Poskod","Bandar","Negeri","Waris 1","Hubungan","Tel. waris 1","Waris 2","Hubungan","Tel. waris 2","Pasport","Luput pasport","Kebenaran ibu bapa","Deposit","Bayaran penuh","Saiz baju","Kesihatan","Catatan"]];
+  [...regs.values()].sort(cmpReg).forEach(r=>rows.push([KAT(r),r.tingkatan,r.kelas,r.nama,r.sekolah,r.hubungan,r.pautanId&&regs.get(r.pautanId)?regs.get(r.pautanId).nama:r.pautanNama,r.tel,r.idMurid,r.ic,r.tarikhLahir,r.telMurid,r.alamat,r.poskod,r.bandar,r.negeri,r.waris1?.nama,r.waris1?.hubungan,r.waris1?.tel,r.waris2?.nama,r.waris2?.hubungan,r.waris2?.tel,PAS[r.pasport]||"",fmtDate(r.pasportLuput),r.izinWaris?"Ya":"Tidak",r.deposit?"Ya":"Tidak",r.bayaranPenuh?"Ya":"Tidak",r.saizBaju,r.kesihatan,r.catatan]));
   const tsv=rows.map(r=>r.map(v=>String(v??"").replace(/[\t\r\n]+/g," ")).join("\t")).join("\n");
   try{ await navigator.clipboard.writeText(tsv); b.textContent="Disalin · tampal ke Excel"; }catch(_){ b.textContent="Tidak dapat menyalin"; }
   setTimeout(()=>b.textContent="Salin senarai",2500);
@@ -562,21 +712,37 @@ const b64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
 const hex=u=>[...u].map(x=>x.toString(16).padStart(2,"0")).join("");
 const YA=v=>v===true||v==="Ya";
 let TOKEN="", busy=0, poll=null;
-function toRow(id,d){ return {id, tingkatan:d.tingkatan, kelas:d.kelas, nama:d.nama, idMurid:d.idMurid||"", ic:d.ic||"", tarikhLahir:d.tarikhLahir||"",
+function toRow(id,d){ return packRow(id,d,{id, tingkatan:d.tingkatan, kelas:d.kelas, nama:d.nama, idMurid:d.idMurid||"", ic:d.ic||"", tarikhLahir:d.tarikhLahir||"",
   pasport:d.pasport||"tiada", pasportLuput:d.pasportLuput||"", izinWaris:d.izinWaris?"Ya":"", deposit:d.deposit?"Ya":"", bayaranPenuh:d.bayaranPenuh?"Ya":"",
   telMurid:d.telMurid||"", saizBaju:d.saizBaju||"", alamat:d.alamat||"", poskod:d.poskod||"", bandar:d.bandar||"", negeri:d.negeri||"",
   waris1Nama:d.waris1?.nama||"", waris1Hubungan:d.waris1?.hubungan||"", waris1Tel:d.waris1?.tel||"",
   waris2Nama:d.waris2?.nama||"", waris2Hubungan:d.waris2?.hubungan||"", waris2Tel:d.waris2?.tel||"",
-  kesihatan:d.kesihatan||"", catatan:d.catatan||"", didaftarPada:d.didaftarPada||"", dikemasKini:d.dikemasKini||""}; }
-function fromRow(r){ return {tingkatan:String(r.tingkatan), kelas:r.kelas, nama:r.nama, idMurid:r.idMurid, ic:r.ic, tarikhLahir:r.tarikhLahir,
+  kesihatan:d.kesihatan||"", catatan:d.catatan||"", didaftarPada:d.didaftarPada||"", dikemasKini:d.dikemasKini||"",
+  kategori:d.kategori||"SMSPP", sekolah:d.sekolah||"", hubungan:d.hubungan||"", tel:d.tel||"", pautanId:d.pautanId||"", pautanNama:d.pautanNama||""}); }
+function fromRow(r){ return unpackRow(r,{tingkatan:String(r.tingkatan), kelas:r.kelas, nama:r.nama, idMurid:r.idMurid, ic:r.ic, tarikhLahir:r.tarikhLahir,
   pasport:r.pasport||"tiada", pasportLuput:r.pasportLuput, izinWaris:YA(r.izinWaris), deposit:YA(r.deposit), bayaranPenuh:YA(r.bayaranPenuh),
   telMurid:r.telMurid, saizBaju:r.saizBaju, alamat:r.alamat, poskod:r.poskod, bandar:r.bandar, negeri:r.negeri,
   waris1:{nama:r.waris1Nama, hubungan:r.waris1Hubungan, tel:r.waris1Tel}, waris2:{nama:r.waris2Nama, hubungan:r.waris2Hubungan, tel:r.waris2Tel},
-  kesihatan:r.kesihatan, catatan:r.catatan, didaftarPada:r.didaftarPada, dikemasKini:r.dikemasKini}; }
+  kesihatan:r.kesihatan, catatan:r.catatan, didaftarPada:r.didaftarPada, dikemasKini:r.dikemasKini,
+  kategori:r.kategori||katFromId(r.id), sekolah:r.sekolah||"", hubungan:r.hubungan||"", tel:r.tel||"", pautanId:r.pautanId||"", pautanNama:r.pautanNama||""}); }
+/* Google Sheet hanya ada lajur asal, jadi maklumat guru/keluarga disimpan dalam lajur yang tidak digunakan oleh kategori itu. */
+function packRow(id,d,row){
+  const k=d.kategori||katFromId(id);
+  if(k==="GURU"){ row.kelas=d.sekolah||""; }
+  if(k==="KELUARGA"){ row.waris1Hubungan=d.hubungan||""; row.telMurid=d.tel||""; row.idMurid=d.pautanId||""; row.waris1Nama=d.pautanNama||""; }
+  return row;
+}
+function unpackRow(r,o){
+  if(o.kategori==="GURU"){ o.sekolah=o.sekolah||r.kelas||""; o.kelas=""; }
+  if(o.kategori==="KELUARGA"){ o.hubungan=o.hubungan||r.waris1Hubungan||""; o.tel=o.tel||r.telMurid||""; o.pautanId=o.pautanId||r.idMurid||""; o.pautanNama=o.pautanNama||r.waris1Nama||"";
+    o.telMurid=""; o.idMurid=""; o.waris1={nama:"",hubungan:"",tel:""}; }
+  return o;
+}
+function katFromId(id){ id=String(id||""); return id.startsWith("SEM-")?"SEMESTA":id.startsWith("KEL-")?"KELUARGA":id.startsWith("GURU-")?"GURU":"SMSPP"; }
 function onRows(rows){
   regs=new Map(rows.filter(r=>r&&r.id).map(r=>[String(r.id),fromRow(r)])); loaded=true;
   if(!editingId) fillNama($("fNama").value);
-  render(); note("");
+  fillMurid(); render(); note("");
   $("syncMsg").textContent="Disegerakkan dengan Google Sheet pada "+new Date().toLocaleTimeString("ms-MY",{hour:"2-digit",minute:"2-digit"})+".";
 }
 async function api(action,payload){
@@ -606,8 +772,8 @@ async function unlock(pw){
   ROSTER=v.roster; icMap=v.ic; TOKEN=hex(bits.slice(32));
 }
 function openUp(){
-  $("gate").hidden=true; ["borang","statsBox","peserta"].forEach(i=>$(i).hidden=false);
-  resetForm();
+  $("gate").hidden=true; ["borang","statsBox","tbreak","peserta"].forEach(i=>$(i).hidden=false);
+  setMode("SMSPP"); resetForm();
   if(!CFG.api){ loaded=true; render(); lockForm("Simpanan Google Sheet belum disambungkan, jadi pendaftaran belum boleh disimpan."); return; }
   db=sheetDb; refresh();
   poll=setInterval(()=>{ if(!document.hidden) refresh(true); },30000);
